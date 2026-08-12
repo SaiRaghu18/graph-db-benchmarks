@@ -1,0 +1,14 @@
+{
+  "dataset_name": "SNAP Social Network Sample (Synthetic Scale-Free)",
+  "num_nodes": 10000,
+  "num_edges": 100000,
+  "node_label": "User",
+  "relationship_type": "FOLLOWS",
+  "nodes_file": "dataset\\nodes.csv",
+  "edges_file": "dataset\\edges.csv",
+  "indexed_properties": [
+    "id",
+    "city",
+    "age"
+  ]
+}

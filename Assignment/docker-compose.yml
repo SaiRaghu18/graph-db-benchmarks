@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # 1. Neo4j Community (Resource-capped equivalent)
+  neo4j:
+    image: neo4j:5.14-community
+    container_name: benchmark-neo4j
+    environment:
+      - NEO4J_AUTH=neo4j/password123
+      - NEO4J_dbms_memory_heap_initial__size=128m
+      - NEO4J_dbms_memory_heap_max__size=128m
+      - NEO4J_dbms_memory_pagecache_size=64m
+    ports:
+      - "7687:7687"
+      - "7474:7474"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 256M
+
+  # 2. Memgraph (Resource-capped equivalent)
+  memgraph:
+    image: memgraph/memgraph:latest
+    container_name: benchmark-memgraph
+    ports:
+      - "7688:7687"
+    command: ["--memory-limit=256"]
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 256M
+
+  # 3. FalkorDB (Resource-capped Redis-graph module)
+  falkordb:
+    image: falkordb/falkordb:latest
+    container_name: benchmark-falkordb
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 256M
+
+  # 4. ArangoDB (Resource-capped multi-model DB)
+  arangodb:
+    image: arangodb:3.11
+    container_name: benchmark-arangodb
+    environment:
+      - ARANGO_ROOT_PASSWORD=password123
+    ports:
+      - "8529:8529"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 256M
